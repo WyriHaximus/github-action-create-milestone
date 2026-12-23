@@ -128,7 +128,7 @@ jobs:
         run: docker run --rm -e "GITHUB_API_URL=http://localhost:3000/" -e "GITHUB_REPOSITORY=WyriHaximus/github-action-create-milestone" -e "INPUT_TITLE=${{ matrix.title }}" -e "INPUT_DESCRIPTION=${{ matrix.description }}" -e "GITHUB_TOKEN=nope" -e "GITHUB_OUTPUT=.github.output" --net=host -v "$(pwd):$(pwd)" -w "$(pwd)" "$(echo "ghcr.io/${GITHUB_REPOSITORY}:build-${GITHUB_SHA}" | tr '[:upper:]' '[:lower:]')"
       - name: Read GitHub Output
         id: githubOutputFile
-        uses: jaywcjlove/github-action-read-file@v1.2.2
+        uses: jaywcjlove/github-action-read-file@935d2b17432f2350fd155a3ccbd3f2934be9e410 # v2.1.0
         with:
           localfile: ./.github.output
       - name: Assert Version Output
@@ -140,7 +140,7 @@ jobs:
         run: cp ~/.mockoon-cli/logs/mockoon.api.github.com.log mockoon.api.github.com.log
       - name: Read Mockoon Logs
         id: mockoonLogs
-        uses: jaywcjlove/github-action-read-file@v1.2.2
+        uses: jaywcjlove/github-action-read-file@935d2b17432f2350fd155a3ccbd3f2934be9e410 # v2.1.0
         with:
           localfile: mockoon.api.github.com.log
       - name: Assert Request Body (with description)
