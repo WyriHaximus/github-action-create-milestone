@@ -15,4 +15,4 @@ outputs:
     description: 'The number of the freshly created milestone'
 runs:
   using: 'docker'
-  image: 'docker://ghcr.io/wyrihaximus/github-action-create-milestone:master'
+  image: 'docker://ghcr.io/wyrihaximus/github-action-create-milestone:v1.3.0'
