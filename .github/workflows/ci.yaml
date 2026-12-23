@@ -132,7 +132,7 @@ jobs:
         with:
           localfile: ./.github.output
       - name: Assert Version Output
-        uses: nick-fields/assert-action@v1
+        uses: nick-fields/assert-action@1e012cc9f1bf73ccc96470b56c8887478c647e8a # v1.3.1
         with:
           expected: "number=1"
           actual: ${{ steps.githubOutputFile.outputs.content }}
@@ -145,14 +145,14 @@ jobs:
           localfile: mockoon.api.github.com.log
       - name: Assert Request Body (with description)
         if: matrix.description != ''
-        uses: nick-fields/assert-action@v1
+        uses: nick-fields/assert-action@1e012cc9f1bf73ccc96470b56c8887478c647e8a # v1.3.1
         with:
           comparison: contains
           expected: "{\\\"title\\\":\\\"${{ matrix.title }}\\\",\\\"state\\\":\\\"open\\\",\\\"description\\\":\\\"${{ matrix.description }}\\\"}"
           actual: ${{ steps.mockoonLogs.outputs.content }}
       - name: Assert Request Body (without description)
         if: matrix.description == ''
-        uses: nick-fields/assert-action@v1
+        uses: nick-fields/assert-action@1e012cc9f1bf73ccc96470b56c8887478c647e8a # v1.3.1
         with:
           comparison: contains
           expected: "{\\\"title\\\":\\\"${{ matrix.title }}\\\",\\\"state\\\":\\\"open\\\"}"
