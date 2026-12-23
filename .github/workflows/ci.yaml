@@ -115,7 +115,7 @@ jobs:
             --username "${GITHUB_ACTOR}" \
             --password-stdin
       - name: Install Mockoon CLI
-        uses: mockoon/cli-action@v1
+        uses: mockoon/cli-action@b935e787f80cca275e3834423e7bffb6256180e2 # v3.0.0
         with:
           version: "latest"
           data-file: "mockoon.api.github.com.json"
